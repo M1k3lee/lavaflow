@@ -114,7 +114,7 @@ export function useVisualizationData(blocks: Block[]) {
                       from,
                       to,
                       amount: isNaN(amount) ? 1 : amount,
-                      hash: txData.tx_response.txhash || txHash,
+                      hash: (txData.tx_response as any).txhash || txHash,
                       timestamp: blockTime,
                       blockHeight,
                       messages: [msg],

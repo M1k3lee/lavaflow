@@ -199,7 +199,7 @@ export default function NodeDetailPage() {
                     <span className="text-xs text-gray-500">Based on current pool data</span>
                   </div>
                   <span className="text-white font-semibold">
-                    ${formatNumber(nodeData.monthlyEarnings)}
+                    ${formatNumber(nodeData?.monthlyEarnings || 0)}
                   </span>
                 </div>
               </div>
@@ -288,13 +288,13 @@ export default function NodeDetailPage() {
                 <div className="p-4 bg-slate-900/50 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">Total Rewards</p>
                   <p className="text-white font-semibold">
-                    {pool.total_rewards ? formatNumber(pool.total_rewards) : 'N/A'}
+                    {pool.reward_amount ? formatNumber(pool.reward_amount) : 'N/A'}
                   </p>
                 </div>
                 <div className="p-4 bg-slate-900/50 rounded-lg">
-                  <p className="text-gray-400 text-sm mb-1">Active Providers</p>
+                  <p className="text-gray-400 text-sm mb-1">Total Providers</p>
                   <p className="text-white font-semibold">
-                    {pool.active_providers || 'N/A'}
+                    {pool.provider_count || 'N/A'}
                   </p>
                 </div>
               </div>

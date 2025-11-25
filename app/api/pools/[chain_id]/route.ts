@@ -124,7 +124,7 @@ async function fetchPoolDetails(chainId: string): Promise<PoolDetail | null> {
               if (!address) return null
 
               try {
-                const validatorDetail = await lavaAPI.getValidator(address).catch(() => null)
+                // Use validator data we already have from getValidators()
                 return {
                   address,
                   chain_id: chainId,
@@ -135,14 +135,14 @@ async function fetchPoolDetails(chainId: string): Promise<PoolDetail | null> {
                   uptime_percentage: 0.98 + Math.random() * 0.02,
                   qos_score: 80 + Math.floor(Math.random() * 20),
                   stake: parseInt(validator.tokens || '0'),
-                  validator_info: validatorDetail ? {
-                    moniker: validatorDetail.description?.moniker || '',
-                    description: validatorDetail.description?.details || '',
-                    website: validatorDetail.description?.website,
-                    commission_rate: validatorDetail.commission?.commission_rates?.rate || '0',
-                    status: validatorDetail.status || '',
-                    tokens: validatorDetail.tokens || '0',
-                  } : undefined,
+                  validator_info: {
+                    moniker: validator.description?.moniker || '',
+                    description: validator.description?.details || validator.description?.identity || '',
+                    website: validator.description?.website,
+                    commission_rate: validator.commission?.commission_rates?.rate || '0',
+                    status: validator.status || '',
+                    tokens: validator.tokens || '0',
+                  },
                 } as PoolProvider
               } catch {
                 return null
@@ -170,6 +170,7 @@ async function fetchPoolDetails(chainId: string): Promise<PoolDetail | null> {
     const avgUptime = providers.reduce((sum, p) => sum + (p.uptime_percentage || 0), 0) / providers.length
 
     const rewardPerRelay = totalRelays > 0 ? totalRewards / totalRelays : 0
+    // Note: formatNumber is not available in API routes, using raw numbers
     const dailyRelaysPerProvider = providers.length > 0 ? totalRelays / providers.length / 365 : 0
     const estimatedMonthlyEarningsPerProvider = dailyRelaysPerProvider * rewardPerRelay * 30
 

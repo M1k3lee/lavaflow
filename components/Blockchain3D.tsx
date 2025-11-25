@@ -22,7 +22,7 @@ function BlockCube({ block, index, totalBlocks, onClick, isSelected }: Block3DPr
   const [hovered, setHovered] = useState(false)
   const height = block.height || block.header?.height || '0'
   const txCount = block.txs?.length || 0
-  const proposer = block.proposer || block.header?.proposer_address || ''
+  const proposer = block.proposer || (block.header && 'proposer_address' in block.header ? (block.header as any).proposer_address : '') || ''
   const blockTime = block.time || block.header?.time || ''
   
   // Position blocks in a spiral
@@ -367,11 +367,11 @@ export function Blockchain3D({ blocks }: Blockchain3DProps) {
                 </div>
               </div>
 
-              {selectedBlock.proposer || selectedBlock.header?.proposer_address ? (
+              {selectedBlock.proposer || (selectedBlock.header && 'proposer_address' in selectedBlock.header ? (selectedBlock.header as any).proposer_address : null) ? (
                 <div className="p-4 bg-slate-800/50 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">Proposer</p>
                   <p className="text-white font-mono text-sm break-all">
-                    {formatAddress(selectedBlock.proposer || selectedBlock.header?.proposer_address || '')}
+                    {formatAddress(selectedBlock.proposer || (selectedBlock.header && 'proposer_address' in selectedBlock.header ? (selectedBlock.header as any).proposer_address : '') || '')}
                   </p>
                 </div>
               ) : null}

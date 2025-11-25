@@ -411,18 +411,18 @@ export function Network3D({ transactionFlows }: Network3DProps) {
                   </div>
                   <div className="p-4 bg-slate-800/50 rounded-lg">
                     <p className="text-gray-400 text-sm mb-1">Total Value</p>
-                    <p className="text-white font-bold text-lg">{formatNumber(node.value)}</p>
+                    <p className="text-white font-bold text-lg">{node.value.toLocaleString()}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
                     <p className="text-gray-400 text-sm mb-1">Total In</p>
-                    <p className="text-green-400 font-bold text-xl">{formatNumber(node.inValue)}</p>
+                    <p className="text-green-400 font-bold text-xl">{node.inValue.toLocaleString()}</p>
                   </div>
                   <div className="p-4 bg-orange-500/10 border border-orange-500/30 rounded-lg">
                     <p className="text-gray-400 text-sm mb-1">Total Out</p>
-                    <p className="text-orange-400 font-bold text-xl">{formatNumber(node.outValue)}</p>
+                    <p className="text-orange-400 font-bold text-xl">{node.outValue.toLocaleString()}</p>
                   </div>
                 </div>
 

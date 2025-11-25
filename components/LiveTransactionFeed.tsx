@@ -132,14 +132,14 @@ export function LiveTransactionFeed() {
               
               if (txData?.tx_response) {
                 allTxs.push({
-                  hash: txData.tx_response.txhash || txHash,
+                  hash: (txData.tx_response as any).txhash || txHash,
                   height: txData.tx_response.height || String(height),
                   time: blockData.block.header?.time || blockData.block.time || new Date().toISOString(),
                   messages: txData.tx_response.tx?.body?.messages || [],
                   fee: txData.tx_response.tx?.auth_info?.fee,
-                  gasUsed: txData.tx_response.gas_used,
-                  gasWanted: txData.tx_response.gas_wanted,
-                  code: txData.tx_response.code,
+                  gasUsed: (txData.tx_response as any).gas_used,
+                  gasWanted: (txData.tx_response as any).gas_wanted,
+                  code: (txData.tx_response as any).code,
                   tx: txData.tx_response.tx,
                 } as Transaction)
               } else {

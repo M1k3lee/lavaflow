@@ -21,65 +21,65 @@ export function DAppDeployer() {
     : null
 
   // Group templates by category
-  const templateCategories = [
+  const templateCategories: Array<{ name: string; templates: Template[] }> = [
     {
       name: 'DeFi & Trading',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['nft-marketplace', 'token-dashboard', 'defi-dashboard', 'dex-swap', 'yield-farming', 
          'lending-borrowing', 'staking-platform', 'token-vesting'].includes(t.id)
       ),
     },
     {
       name: 'Governance & DAO',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['dao-governance', 'multi-sig-wallet', 'proposal-system'].includes(t.id)
       ),
     },
     {
       name: 'NFT & Gaming',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['nft-staking', 'gaming-rewards', 'nft-launchpad'].includes(t.id)
       ),
     },
     {
       name: 'Cross-Chain & Infrastructure',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['wallet-connector', 'cross-chain-bridge', 'token-launchpad', 'analytics-dashboard'].includes(t.id)
       ),
     },
     {
       name: 'Social & Community',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['social-platform', 'crowdfunding', 'reputation-system'].includes(t.id)
       ),
     },
     {
       name: 'Finance & Payments',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['payment-gateway', 'savings-vault', 'prediction-market'].includes(t.id)
       ),
     },
     {
       name: 'Enterprise & Tools',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['supply-chain', 'certification-system', 'notary-service', 'oracle-dashboard'].includes(t.id)
       ),
     },
     {
       name: 'Advanced DeFi',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['options-trading', 'derivatives-market', 'insurance-protocol'].includes(t.id)
       ),
     },
     {
       name: 'Utility & Specialized',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['airdrop-tool', 'whitelist-manager', 'nft-rental', 'fractional-nft'].includes(t.id)
       ),
     },
     {
       name: 'Specialized Financial',
-      templates: templates.filter(t => 
+      templates: templates.filter((t: Template) => 
         ['real-estate-tokenization', 'royalty-tracking', 'recurring-payments'].includes(t.id)
       ),
     },
@@ -122,14 +122,17 @@ export function DAppDeployer() {
               >
                 <h2 className="text-2xl font-bold text-white mb-4">{category.name}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                  {category.templates.map((template) => (
-                    <TemplateCard
-                      key={template.id}
-                      template={template}
-                      selected={selected?.id === template.id}
-                      onSelect={() => setSelected(template)}
-                    />
-                  ))}
+                  {(category.templates as Template[]).map((template: Template) => {
+                    const isSelected = selected !== null && (selected as Template).id === template.id
+                    return (
+                      <TemplateCard
+                        key={template.id}
+                        template={template}
+                        selected={isSelected}
+                        onSelect={() => setSelected(template)}
+                      />
+                    )
+                  })}
                 </div>
               </motion.div>
             )

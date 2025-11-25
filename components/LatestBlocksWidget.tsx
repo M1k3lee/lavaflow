@@ -39,15 +39,7 @@ export function LatestBlocksWidget() {
 
   return (
     <ActivityWidget 
-      title={
-        <div className="flex items-center gap-2">
-          <span>Latest Blocks</span>
-          {newBlockIndicator && (
-            <span className="text-xs text-green-400 animate-pulse">● NEW</span>
-          )}
-          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-        </div>
-      }
+      title="Latest Blocks"
       icon="🔢"
       className="h-full"
       footer={

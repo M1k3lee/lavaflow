@@ -146,6 +146,10 @@ function FlowingBlock({ block, index, totalBlocks, onClick, isSelected }: Flowin
   )
 }
 
+interface BlockStream3DProps {
+  blocks: Block[]
+}
+
 export function BlockStream3D({ blocks }: BlockStream3DProps) {
   const [selectedBlock, setSelectedBlock] = useState<Block | null>(null)
   const limitedBlocks = blocks.slice(0, 30) // Limit for performance
@@ -260,11 +264,11 @@ export function BlockStream3D({ blocks }: BlockStream3DProps) {
                 </div>
               </div>
 
-              {selectedBlock.proposer || selectedBlock.header?.proposer_address ? (
+              {selectedBlock.proposer || (selectedBlock.header && 'proposer_address' in selectedBlock.header ? (selectedBlock.header as any).proposer_address : null) ? (
                 <div className="p-4 bg-slate-800/50 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">Proposer</p>
                   <p className="text-white font-mono text-sm break-all">
-                    {formatAddress(selectedBlock.proposer || selectedBlock.header?.proposer_address || '')}
+                    {formatAddress(selectedBlock.proposer || (selectedBlock.header && 'proposer_address' in selectedBlock.header ? (selectedBlock.header as any).proposer_address : '') || '')}
                   </p>
                 </div>
               ) : null}
