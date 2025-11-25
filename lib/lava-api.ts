@@ -19,6 +19,18 @@ export interface Transaction {
   tx: any
 }
 
+export interface TransactionResponse {
+  txhash: string
+  height: string
+  timestamp: string
+  code?: number
+  gas_used?: string
+  gas_wanted?: string
+  tx?: any
+  raw_log?: string
+  logs?: any[]
+}
+
 export interface Validator {
   operator_address: string
   status: string
@@ -85,7 +97,7 @@ export class LavaAPI {
     return res.json()
   }
 
-  async getTransaction(hash: string): Promise<{ tx_response: Transaction }> {
+  async getTransaction(hash: string): Promise<{ tx_response: TransactionResponse }> {
     // Use Next.js API route to avoid CORS issues
     const res = await fetch(`/api/transactions/${hash}`, {
       cache: 'no-store',
