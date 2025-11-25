@@ -34,6 +34,7 @@ export function LiveTransactionFeed() {
     message: string
   } | null>(null)
   const processedBlocks = useRef<Set<string>>(new Set())
+  const transactionsLengthRef = useRef<number>(0)
 
   // Check network transaction status
   useEffect(() => {
@@ -184,7 +185,14 @@ export function LiveTransactionFeed() {
             // Add new transactions to the front, remove duplicates, keep last 30
             const existingHashes = new Set(prev.map((t) => t.hash))
             const newTxs = allTxs.filter((t) => !existingHashes.has(t.hash))
-            return [...newTxs, ...prev].slice(0, 30)
+            const updated = [...newTxs, ...prev].slice(0, 30)
+            transactionsLengthRef.current = updated.length
+            return updated
+          })
+        } else {
+          setTransactions((prev) => {
+            transactionsLengthRef.current = prev.length
+            return prev
           })
         }
 
@@ -192,7 +200,7 @@ export function LiveTransactionFeed() {
         fetchAttempts++
         
         // Reset processed blocks if we've checked many and still no transactions
-        if (fetchAttempts > 5 && transactions.length === 0) {
+        if (fetchAttempts > 5 && transactionsLengthRef.current === 0) {
           processedBlocks.current.clear()
           fetchAttempts = 0
         }
@@ -212,6 +220,7 @@ export function LiveTransactionFeed() {
       isMounted = false
       clearInterval(interval)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [latestBlock])
 
   if (loading && transactions.length === 0) {
