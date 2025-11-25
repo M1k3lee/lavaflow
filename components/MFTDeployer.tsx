@@ -440,7 +440,7 @@ export function MFTDeployer() {
               <p className="text-yellow-400 font-semibold text-sm mb-1">Platform Fee</p>
               <p className="text-gray-300 text-xs">
                 {PLATFORM_FEE_DESCRIPTION}. This fee helps maintain and improve the LavaFlow platform. 
-                You'll see the exact fee amount before confirming deployment.
+                You&apos;ll see the exact fee amount before confirming deployment.
               </p>
             </div>
           </div>

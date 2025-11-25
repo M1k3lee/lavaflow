@@ -155,7 +155,7 @@ export function WalletSetupGuide() {
           <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
             <h4 className="text-blue-400 font-semibold mb-2">💡 How to Verify</h4>
             <ol className="text-gray-300 text-sm space-y-2 list-decimal list-inside">
-              <li>Check Lava Network's official documentation for EVM compatibility</li>
+              <li>Check Lava Network&apos;s official documentation for EVM compatibility</li>
               <li>Verify the correct chain ID for mainnet/testnet</li>
               <li>Confirm RPC endpoints are correct and active</li>
               <li>Test with a small amount first before large transactions</li>
@@ -169,7 +169,7 @@ export function WalletSetupGuide() {
           <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4">
             <h4 className="text-green-400 font-semibold mb-2">✅ Recommended for Native LAVA</h4>
             <p className="text-gray-300 text-sm mb-2">
-              <strong>Lava Network is a Cosmos SDK chain,</strong> so you'll need a Cosmos-compatible wallet for native LAVA tokens.
+              <strong>Lava Network is a Cosmos SDK chain,</strong> so you&apos;ll need a Cosmos-compatible wallet for native LAVA tokens.
             </p>
             <p className="text-gray-300 text-sm">
               <strong>Keplr Wallet</strong> is the recommended wallet for interacting with Lava Network.
@@ -237,7 +237,7 @@ export function WalletSetupGuide() {
                 <strong>Cosmos Address:</strong> <code className="bg-slate-800 px-1 rounded">lava1abc123def456...</code>
               </p>
               <p className="mt-2">
-                These are <strong>different address formats</strong> and <strong>cannot</strong> receive each other's tokens directly.
+                These are <strong>different address formats</strong> and <strong>cannot</strong> receive each other&apos;s tokens directly.
               </p>
             </div>
           </div>

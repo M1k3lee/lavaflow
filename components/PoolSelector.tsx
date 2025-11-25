@@ -149,7 +149,7 @@ export function PoolSelector({ pools, selectedChainId, onSelect, isLoading = fal
               </div>
             ) : filteredPools.length === 0 ? (
               <div className="p-4 text-center text-gray-400 text-sm">
-                No pools found matching "{searchQuery}"
+                No pools found matching &quot;{searchQuery}&quot;
               </div>
             ) : (
               <div className="py-2">

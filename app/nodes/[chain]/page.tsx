@@ -269,7 +269,7 @@ export default function NodeDetailPage() {
               </div>
               <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
                 <p className="text-blue-400 text-sm">
-                  💡 <strong>Note:</strong> To use Lava Network RPC, you'll need a Lava Project ID. 
+                  💡 <strong>Note:</strong> To use Lava Network RPC, you&apos;ll need a Lava Project ID. 
                   Learn more in the <a href="https://docs.lavanet.xyz" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-300">Lava Network Documentation</a> or visit the <a href="https://www.lavanet.xyz" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-300">official website</a>.
                 </p>
               </div>

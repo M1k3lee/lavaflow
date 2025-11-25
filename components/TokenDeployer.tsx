@@ -332,7 +332,7 @@ export function TokenDeployer() {
               <p className="text-yellow-400 font-semibold text-sm mb-1">Platform Fee</p>
               <p className="text-gray-300 text-xs">
                 {PLATFORM_FEE_DESCRIPTION}. This fee helps maintain and improve the LavaFlow platform. 
-                You'll see the exact fee amount before confirming deployment.
+                You&apos;ll see the exact fee amount before confirming deployment.
               </p>
             </div>
           </div>
@@ -421,7 +421,7 @@ export function TokenDeployer() {
                     placeholder="My Awesome Token"
                     className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors"
                   />
-                  <p className="text-gray-400 text-xs mt-1">The full name of your token (e.g., "My Awesome Token")</p>
+                  <p className="text-gray-400 text-xs mt-1">The full name of your token (e.g., &quot;My Awesome Token&quot;)</p>
                 </div>
 
                 <div>
@@ -436,7 +436,7 @@ export function TokenDeployer() {
                     maxLength={10}
                     className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors uppercase"
                   />
-                  <p className="text-gray-400 text-xs mt-1">Short symbol (3-10 characters, e.g., "MAT")</p>
+                  <p className="text-gray-400 text-xs mt-1">Short symbol (3-10 characters, e.g., &quot;MAT&quot;)</p>
                 </div>
 
                 <div>

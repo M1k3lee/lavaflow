@@ -24,7 +24,7 @@ export function NodeProfitabilityExplainer({
             💡 How Does Node Profitability Work?
           </h3>
           <p className="text-gray-300 text-sm leading-relaxed">
-            Running a Lava Network node isn't as simple as installing software on your laptop. 
+            Running a Lava Network node isn&apos;t as simple as installing software on your laptop. 
             There are specific requirements and investments needed to generate profit.
           </p>
         </div>
@@ -62,7 +62,7 @@ export function NodeProfitabilityExplainer({
                 </div>
                 <p className="text-gray-500 text-xs">
                   You need reliable server infrastructure (cloud or dedicated hardware) that runs 
-                  24/7 with high uptime. Your home laptop won't work for production nodes.
+                  24/7 with high uptime. Your home laptop won&apos;t work for production nodes.
                 </p>
               </div>
             </div>
@@ -160,7 +160,7 @@ export function NodeProfitabilityExplainer({
                 <span className="text-yellow-400 mt-0.5">•</span>
                 <span>
                   <strong>Technical expertise required:</strong> You need to monitor, maintain, and 
-                  troubleshoot your node infrastructure. This isn't passive income.
+                  troubleshoot your node infrastructure. This isn&apos;t passive income.
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -178,7 +178,7 @@ export function NodeProfitabilityExplainer({
             <h4 className="text-white font-semibold mb-3">📊 Minimum Requirements vs Profitable Setup</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
-                <h5 className="text-red-400 font-semibold mb-2 text-sm">❌ Won't Work</h5>
+                <h5 className="text-red-400 font-semibold mb-2 text-sm">❌ Won&apos;t Work</h5>
                 <ul className="space-y-1 text-xs text-gray-400">
                   <li>• Running from home laptop</li>
                   <li>• Consumer internet connection</li>

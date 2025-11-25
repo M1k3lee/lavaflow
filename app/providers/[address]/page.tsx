@@ -106,7 +106,7 @@ export default function ProviderDetailPage() {
         <div className="container mx-auto px-4 py-8">
           <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-lg p-8 text-center">
             <h1 className="text-2xl font-bold text-white mb-4">Provider Not Found</h1>
-            <p className="text-gray-400 mb-6">The provider with address "{formatAddress(address)}" could not be found.</p>
+            <p className="text-gray-400 mb-6">The provider with address &quot;{formatAddress(address)}&quot; could not be found.</p>
             <Link
               href="/dashboard"
               className="text-orange-400 hover:text-orange-300 transition-colors font-medium"

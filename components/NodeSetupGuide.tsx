@@ -656,7 +656,7 @@ export function NodeSetupGuide({ chain, monthlyEarnings = 0 }: NodeSetupGuidePro
             </a>
           </li>
           <li className="text-gray-500 text-xs mt-3">
-            💡 <strong>Tip:</strong> Make sure to replace placeholder values (like "your-node-key-here") with your actual credentials from your node key.
+            💡 <strong>Tip:</strong> Make sure to replace placeholder values (like &quot;your-node-key-here&quot;) with your actual credentials from your node key.
           </li>
         </ul>
       </div>

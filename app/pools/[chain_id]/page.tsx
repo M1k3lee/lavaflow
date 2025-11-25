@@ -106,7 +106,7 @@ export default function PoolDetailPage() {
           <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-lg p-8 text-center">
             <h1 className="text-2xl font-bold text-white mb-4">Pool Not Found</h1>
             <p className="text-gray-400 mb-6">
-              The pool for chain "{chainId}" could not be found or data is not available.
+              The pool for chain &quot;{chainId}&quot; could not be found or data is not available.
             </p>
             <Link
               href="/dashboard"
